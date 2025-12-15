@@ -1,2 +1,17 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Ensure consistent line endings
+*.ipynb text eol=lf
+
+# Treat Jupyter notebooks as diffable text
+*.ipynb filter=lfs diff=ipynb merge=ipynb
+
+# Handle large data files
+*.npy filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+
+# Text files
+*.md text
+*.txt text
+*.py text
+*.sh text eol=lf
+*.json text
